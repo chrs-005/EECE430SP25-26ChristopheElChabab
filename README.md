@@ -44,13 +44,3 @@ docker run -p 8000:8000 -d --name player-list-ghcr ghcr.io/chrs-005/eece430-play
 ghcr.io/chrs-005/eece430-player-list:main
 ghcr.io/chrs-005/eece430-player-list:sha-82aaaa7
 ```
-
-## Note
-
-If the package is private, the collaborator may need to login first:
-
-```bash
-docker login ghcr.io
-```
-
-Then use their GitHub username and a token with `read:packages`.
