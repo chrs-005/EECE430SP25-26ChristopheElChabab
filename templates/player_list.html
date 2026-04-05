@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <div class="section-head">
+        <div>
+            <div class="kicker">Read</div>
+            <h2>All Players</h2>
+        </div>
+        <div class="actions" style="margin-top: 0;">
+            <a class="button secondary" href="{% url 'index' %}">Back to Home</a>
+        </div>
+    </div>
+    {% if players %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Date Joined</th>
+                <th>Position</th>
+                <th>Salary/Payment</th>
+                <th>Contact Person</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for player in players %}
+            <tr>
+                <td data-label="ID">#{{ player.id }}</td>
+                <td data-label="Name"><span class="player-name">{{ player.name }}</span></td>
+                <td data-label="Date Joined">{{ player.date_joined }}</td>
+                <td data-label="Position"><span class="pill">{{ player.position }}</span></td>
+                <td data-label="Salary">${{ player.salary_payment }}</td>
+                <td data-label="Contact">{{ player.contact_person }}</td>
+                <td data-label="Actions">
+                    <a class="button secondary" href="{% url 'player_detail' player.id %}">Read</a>
+                    <a class="button secondary" href="{% url 'update_player' player.id %}">Update</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No players found. Add your first player record.</p>
+    {% endif %}
+</section>
+{% endblock %}

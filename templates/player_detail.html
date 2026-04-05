@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <div class="section-head">
+        <div>
+            <div class="kicker">Details</div>
+            <h2>Player Record</h2>
+        </div>
+        <span class="pill">{{ player.position }}</span>
+    </div>
+    <div class="details">
+        <div class="detail-box">
+            <span>ID</span>
+            <div class="detail-value">#{{ player.id }}</div>
+        </div>
+        <div class="detail-box">
+            <span>Name</span>
+            <div class="detail-value">{{ player.name }}</div>
+        </div>
+        <div class="detail-box">
+            <span>Date Joined</span>
+            <div class="detail-value">{{ player.date_joined }}</div>
+        </div>
+        <div class="detail-box">
+            <span>Salary/Payment</span>
+            <div class="detail-value">${{ player.salary_payment }}</div>
+        </div>
+        <div class="detail-box">
+            <span>Contact Person</span>
+            <div class="detail-value">{{ player.contact_person }}</div>
+        </div>
+    </div>
+    <div class="actions">
+        <a class="button secondary" href="{% url 'index' %}">Back to Home</a>
+        <a class="button secondary" href="{% url 'update_player' player.id %}">Update</a>
+        <a class="button danger" href="{% url 'delete_player' player.id %}">Delete</a>
+        <a class="button secondary" href="{% url 'player_list' %}">Back</a>
+    </div>
+</section>
+{% endblock %}

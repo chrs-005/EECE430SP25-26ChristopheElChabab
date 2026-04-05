@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Welcome</h2>
+    <div class="home-actions">
+        <a class="button" href="{% url 'add_player' %}">Add Player</a>
+        <a class="button" href="{% url 'player_list' %}">View All Players</a>
+        <a class="button" href="{% url 'update_player_list' %}">Update Player</a>
+        <a class="button" href="{% url 'delete_player_list' %}">Delete Player</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volley Player List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero,
+        .card {
+            border: 1px solid #cccccc;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1,
+        h2 {
+            margin-top: 0;
+        }
+
+        .actions,
+        .home-actions {
+            margin-top: 15px;
+        }
+
+        .button,
+        button {
+            display: inline-block;
+            padding: 8px 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #666666;
+            background-color: #eeeeee;
+            color: #000000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #999999;
+            padding: 8px;
+            text-align: left;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            margin-bottom: 10px;
+            border: 1px solid #999999;
+        }
+
+        .details {
+            margin-top: 15px;
+        }
+
+        .detail-box {
+            border: 1px solid #999999;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #ffffff;
+        }
+
+        .detail-box span {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <h1>Volley Player List</h1>
+        </section>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

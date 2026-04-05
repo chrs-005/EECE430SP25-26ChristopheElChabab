@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <div class="section-head">
+        <div>
+            <div class="kicker">Create</div>
+            <h2>Add Player</h2>
+        </div>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit">Submit</button>
+            <a class="button secondary" href="{% url 'index' %}">Back to Home</a>
+            <a class="button secondary" href="{% url 'player_list' %}">Back to List</a>
+        </div>
+    </form>
+</section>
+
+<section class="card" style="margin-top: 20px;">
+    <div class="section-head">
+        <div>
+            <div class="kicker">Current Data</div>
+            <h2>Existing Players</h2>
+        </div>
+    </div>
+    {% for player in players %}
+    <p>{{ player.id }} {{ player.name }} {{ player.position }} {{ player.salary_payment }}</p>
+    {% empty %}
+    <p class="empty">No players yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

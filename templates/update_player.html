@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <div class="section-head">
+        <div>
+            <div class="kicker">Update</div>
+            <h2>Edit Player</h2>
+        </div>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit">Save Changes</button>
+            <a class="button secondary" href="{% url 'index' %}">Back to Home</a>
+            <a class="button secondary" href="{% url 'player_detail' player.id %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
