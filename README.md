@@ -2,14 +2,14 @@
 
 This repository contains the Assignment 4 Player List Django project adapted for Assignment 5 using Docker.
 
-## Part 1: Build the Docker image
+## Part 1: Build the Docker image locally
 
 Open Docker Desktop first.
 
 Navigate to the project folder:
 
 ```bash
-cd Christophe-ElChabab-mysite1
+cd EECE430SP25-26ChristopheElChabab
 ```
 
 Build the image:
@@ -18,7 +18,7 @@ Build the image:
 docker build -t player-list-app .
 ```
 
-## Part 2: Run the Docker container
+## Part 2: Run the Docker container locally
 
 Run the image:
 
@@ -33,40 +33,63 @@ Open the application in the browser:
 - Add player: `http://localhost:8000/add_player/`
 - Django admin: `http://localhost:8000/admin/`
 
-## Part 3: Upload to GitHub
+## Part 3: Run directly from GitHub Container Registry
 
-Initialize git inside the project folder if needed:
+This repository now publishes a Docker image to GitHub Container Registry using GitHub Actions.
 
-```bash
-git init
-git add .
-git commit -m "Assignment 5: Dockerize Player List project"
-git branch -M main
-git remote add origin https://github.com/chrs-005/EECE430SP25-26ChristopheElChabab.git
-git push -u origin main
-```
-
-## Part 4: Run from GitHub
-
-Clone the repository:
+Published image name:
 
 ```bash
-git clone https://github.com/chrs-005/EECE430SP25-26ChristopheElChabab.git
-cd EECE430SP25-26ChristopheElChabab
+ghcr.io/chrs-005/eece430-player-list
 ```
 
-Build and run again:
+Useful tags:
 
 ```bash
-docker build -t player-list-app .
-docker run -p 8000:8000 -d --name player-list-container player-list-app
+latest
+main
+sha-<commit-sha>
 ```
+
+Pull and run the latest image:
+
+```bash
+docker pull ghcr.io/chrs-005/eece430-player-list:latest
+docker run -p 8000:8000 -d --name player-list-ghcr ghcr.io/chrs-005/eece430-player-list:latest
+```
+
+You can also pull a specific pushed version:
+
+```bash
+docker pull ghcr.io/chrs-005/eece430-player-list:main
+docker pull ghcr.io/chrs-005/eece430-player-list:sha-<commit-sha>
+```
+
+## Part 4: GitHub Actions workflow
+
+The workflow file is located at:
+
+- `.github/workflows/docker-publish.yml`
+
+It automatically builds and pushes the Docker image to GHCR when code is pushed to `main`.
+
+## Important access note
+
+- If the repository and package are public, anyone can pull the image directly.
+- If the repository or package is private, collaborators may need to sign in first:
+
+```bash
+docker login ghcr.io
+```
+
+Use your GitHub username and a Personal Access Token with `read:packages` permission.
 
 ## Files added for Docker
 
 - `Dockerfile`
 - `requirements.txt`
 - `.dockerignore`
+- `.github/workflows/docker-publish.yml`
 
 ## Important note
 
